@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phòng Ôn Tập Trắc Nghiệm · TTHCM, MMT, Web 70IS &amp; KTCT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">EQ</span>
+        <div>
+          <h1 class="brand-title">Phòng Ôn Tập Trắc Nghiệm</h1>
+          <p class="brand-sub" id="brand-sub">TTHCM (584), Mạng máy tính (931), Web 70IS (100) &amp; Kinh tế chính trị (426) · Tổng 2.041 câu</p>
+        </div>
+      </div>
+
+      <nav class="subject-tabs" aria-label="Chọn học phần">
+        <button class="tab-btn is-active" data-subject="all" type="button">
+          Tất cả <span class="tab-count" id="count-all">2041</span>
+        </button>
+        <button class="tab-btn" data-subject="tthcm" type="button">
+          Tư tưởng HCM <span class="tab-count" id="count-tthcm">584</span>
+        </button>
+        <button class="tab-btn" data-subject="mmt" type="button">
+          Mạng máy tính <span class="tab-count" id="count-mmt">931</span>
+        </button>
+        <button class="tab-btn" data-subject="web" type="button">
+          Công nghệ thiết kế web <span class="tab-count" id="count-web">100</span>
+        </button>
+        <button class="tab-btn" data-subject="ktct" type="button">
+          Kinh tế chính trị <span class="tab-count" id="count-ktct">426</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar" aria-label="Điều khiển và bảng câu hỏi">
+      <section class="panel mode-panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Chế độ học</h2>
+          <span class="timer-pill" id="timer-display" hidden>30:00</span>
+        </div>
+        <div class="mode-switch" role="tablist" aria-label="Chế độ ôn tập">
+          <button class="mode-btn is-active" data-mode="study" type="button" role="tab" aria-selected="true">Ôn tập tức thì</button>
+          <button class="mode-btn" data-mode="exam" type="button" role="tab" aria-selected="false">Thi thử ngẫu nhiên</button>
+          <button class="mode-btn" data-mode="flashcard" type="button" role="tab" aria-selected="false">Thẻ ghi nhớ</button>
+        </div>
+
+        <div class="deck-filter" id="deck-filter" hidden>
+          <span class="deck-label">Bộ đề trong học phần</span>
+          <div class="deck-pills" id="deck-pills"></div>
+        </div>
+      </section>
+
+      <section class="panel stats-panel">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">Đã trả lời</span>
+            <strong class="stat-value" id="stat-answered">0 / 1615</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Đúng / Sai</span>
+            <strong class="stat-value"><span class="text-ok" id="stat-correct">0</span> / <span class="text-err" id="stat-wrong">0</span></strong>
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+        </div>
+      </section>
+
+      <section class="panel map-panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Danh sách câu hỏi</h2>
+          <label class="toggle-chip">
+            <input type="checkbox" id="filter-wrong-only" />
+            <span>Chỉ câu sai / đánh dấu</span>
+          </label>
+        </div>
+
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Tìm từ khóa hoặc số câu (vd: DNS, 150)..."
+          aria-label="Tìm câu hỏi"
+        />
+
+        <div class="grid-pages" id="grid-pages" hidden></div>
+
+        <div class="question-grid" id="question-grid" role="navigation" aria-label="Chọn nhanh câu hỏi"></div>
+
+        <div class="legend">
+          <span><i class="dot dot-current"></i>Đang xem</span>
+          <span><i class="dot dot-ok"></i>Đúng</span>
+          <span><i class="dot dot-err"></i>Sai</span>
+          <span><i class="dot dot-flag"></i>Cần xem lại</span>
+        </div>
+      </section>
+
+      <div class="sidebar-actions">
+        <button class="action-btn" id="btn-shuffle" type="button">Trộn thứ tự câu</button>
+        <button class="action-btn action-danger" id="btn-reset" type="button">Làm lại từ đầu</button>
+      </div>
+    </aside>
+
+    <section class="stage" aria-live="polite">
+      <div class="exam-banner" id="exam-banner" hidden>
+        <div class="exam-banner-info">
+          <strong id="exam-banner-title">Thi thử ngẫu nhiên từ kho câu hỏi</strong>
+          <p id="exam-banner-desc">Mỗi lượt tự động trích ngẫu nhiên số câu từ kho đang chọn và đảo đáp án.</p>
+        </div>
+        <div class="exam-controls">
+          <label class="exam-select-wrap">
+            <span>Số câu</span>
+            <select id="exam-count-select" class="exam-select">
+              <option value="20">20 câu</option>
+              <option value="30">30 câu</option>
+              <option value="40" selected>40 câu</option>
+              <option value="50">50 câu</option>
+              <option value="60">60 câu</option>
+              <option value="100">100 câu</option>
+              <option value="all">Tất cả</option>
+            </select>
+          </label>
+          <label class="exam-select-wrap">
+            <span>Thời gian</span>
+            <select id="exam-time-select" class="exam-select">
+              <option value="15">15 phút</option>
+              <option value="30" selected>30 phút</option>
+              <option value="45">45 phút</option>
+              <option value="60">60 phút</option>
+            </select>
+          </label>
+          <button class="nav-btn" id="btn-new-random-exam" type="button">Đề ngẫu nhiên mới</button>
+          <button class="primary-btn" id="btn-submit-exam" type="button">Nộp bài &amp; Chấm điểm</button>
+        </div>
+      </div>
+
+      <article class="question-card" id="question-card">
+        <div class="card-meta">
+          <div class="meta-left">
+            <span class="subject-badge" id="q-subject-badge">Tư tưởng Hồ Chí Minh</span>
+            <span class="q-index" id="q-index-label">Câu 1 / 1615</span>
+            <span class="multi-badge" id="q-multi-badge" hidden>Chọn nhiều đáp án</span>
+          </div>
+          <div class="meta-right">
+            <a class="source-link" id="q-source-link" href="https://eduquiz.vn" target="_blank" rel="noopener noreferrer">Nguồn đề</a>
+            <button class="flag-btn" id="btn-flag" type="button" aria-pressed="false" title="Đánh dấu câu cần xem lại (phím F)">
+              Đánh dấu
+            </button>
+          </div>
+        </div>
+
+        <h2 class="question-text" id="q-text">Đang tải câu hỏi...</h2>
+
+        <pre class="q-code" id="q-code" hidden><code id="q-code-inner"></code></pre>
+
+        <div class="options-list" id="options-list"></div>
+
+        <div class="flashcard-controls" id="flashcard-controls" hidden>
+          <button class="primary-btn" id="btn-reveal-answer" type="button">Hiện đáp án &amp; giải thích</button>
+        </div>
+
+        <div class="explanation-box" id="explanation-box" hidden>
+          <div class="explanation-head">
+            <span id="explanation-status">Đáp án</span>
+          </div>
+          <p id="explanation-text"></p>
+        </div>
+
+        <footer class="card-footer">
+          <button class="nav-btn" id="btn-prev" type="button">Câu trước</button>
+          <span class="kbd-hint">Phím tắt: 1–8 hoặc A–H chọn · ←/→ chuyển câu · F đánh dấu</span>
+          <button class="nav-btn nav-next" id="btn-next" type="button">Câu tiếp theo</button>
+        </footer>
+      </article>
+
+      <section class="empty-state" id="empty-state" hidden>
+        <h3>Không có câu hỏi nào khớp bộ lọc</h3>
+        <p>Thử xóa từ khóa tìm kiếm hoặc tắt lọc câu sai / đánh dấu.</p>
+        <button class="primary-btn" id="btn-clear-filter" type="button">Hiển thị tất cả câu hỏi</button>
+      </section>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
