@@ -419,7 +419,7 @@
     }
 
     els.qSourceLink.textContent = `Nguồn: ${q.examTitle}`;
-    if (q.examSlug === "70IS-HUCE" || q.examSlug === "KTCT-USSH") {
+    if (q.examSlug === "70IS-HUCE" || q.examSlug === "KTCT-USSH" || q.examSlug === "WEB-LT") {
       els.qSourceLink.removeAttribute("href");
       els.qSourceLink.removeAttribute("target");
     } else {
@@ -511,7 +511,7 @@
       }
       if (state.mode === "exam") {
         const correctTexts = expected.map((i) => `${LETTERS[i]}. ${displayOptions[i]}`).join(" | ");
-        els.explanationText.textContent = (q.examSlug === "70IS-HUCE" || q.examSlug === "KTCT-USSH") ? q.explanation : `Đáp án đúng: ${correctTexts}`;
+        els.explanationText.textContent = (q.examSlug === "70IS-HUCE" || q.examSlug === "KTCT-USSH" || q.examSlug === "WEB-LT") ? q.explanation : `Đáp án đúng: ${correctTexts}`;
       } else {
         els.explanationText.textContent = q.explanation;
       }
