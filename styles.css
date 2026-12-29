@@ -15,6 +15,8 @@
   --web-soft: #F0FDFA;
   --ktct: #7C3AED;
   --ktct-soft: #F5F3FF;
+  --pldc: #B45309;
+  --pldc-soft: #FEF3C7;
   --primary: #0F172A;
   --primary-hover: #1E293B;
   --ok: #15803D;
@@ -169,6 +171,11 @@ a {
 .tab-btn[data-subject="ktct"].is-active {
   background: var(--ktct);
   border-color: var(--ktct);
+}
+
+.tab-btn[data-subject="pldc"].is-active {
+  background: var(--pldc);
+  border-color: var(--pldc);
 }
 
 .tab-count {
@@ -644,6 +651,11 @@ a {
 .subject-badge.is-ktct {
   background: var(--ktct-soft);
   color: var(--ktct);
+}
+
+.subject-badge.is-pldc {
+  background: var(--pldc-soft);
+  color: var(--pldc);
 }
 
 #explanation-text {
