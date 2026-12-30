@@ -34,6 +34,7 @@
     countWeb: document.getElementById("count-web"),
     countKtct: document.getElementById("count-ktct"),
     countPldc: document.getElementById("count-pldc"),
+    countCtdl: document.getElementById("count-ctdl"),
     tabBtns: document.querySelectorAll(".tab-btn"),
     modeBtns: document.querySelectorAll(".mode-btn"),
     deckFilter: document.getElementById("deck-filter"),
@@ -254,12 +255,14 @@
     const webTotal = allQuestions.filter((q) => q.subject === "web").length;
     const ktctTotal = allQuestions.filter((q) => q.subject === "ktct").length;
     const pldcTotal = allQuestions.filter((q) => q.subject === "pldc").length;
+    const ctdlTotal = allQuestions.filter((q) => q.subject === "ctdl").length;
     els.countAll.textContent = String(allQuestions.length);
     els.countTthcm.textContent = String(tthcmTotal);
     els.countMmt.textContent = String(mmtTotal);
     els.countWeb.textContent = String(webTotal);
     if (els.countKtct) els.countKtct.textContent = String(ktctTotal);
     if (els.countPldc) els.countPldc.textContent = String(pldcTotal);
+    if (els.countCtdl) els.countCtdl.textContent = String(ctdlTotal);
   }
 
   function renderDecks() {
@@ -422,7 +425,7 @@
     }
 
     els.qSourceLink.textContent = `Nguồn: ${q.examTitle}`;
-    if (q.examSlug === "70IS-HUCE" || q.examSlug === "KTCT-USSH" || q.examSlug === "WEB-LT" || q.examSlug === "PLDC-VNU") {
+    if (q.examSlug === "70IS-HUCE" || q.examSlug === "KTCT-USSH" || q.examSlug === "WEB-LT" || q.examSlug === "PLDC-VNU" || q.examSlug === "CTDL-V2") {
       els.qSourceLink.removeAttribute("href");
       els.qSourceLink.removeAttribute("target");
     } else {
@@ -514,7 +517,7 @@
       }
       if (state.mode === "exam") {
         const correctTexts = expected.map((i) => `${LETTERS[i]}. ${displayOptions[i]}`).join(" | ");
-        els.explanationText.textContent = (q.examSlug === "70IS-HUCE" || q.examSlug === "KTCT-USSH" || q.examSlug === "WEB-LT" || q.examSlug === "PLDC-VNU") ? q.explanation : `Đáp án đúng: ${correctTexts}`;
+        els.explanationText.textContent = (q.examSlug === "70IS-HUCE" || q.examSlug === "KTCT-USSH" || q.examSlug === "WEB-LT" || q.examSlug === "PLDC-VNU" || q.examSlug === "CTDL-V2") ? q.explanation : `Đáp án đúng: ${correctTexts}`;
       } else {
         els.explanationText.textContent = q.explanation;
       }
